@@ -9,34 +9,70 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background:
+                linear-gradient(60deg, rgba(255, 107, 157, 0.5) 0%, transparent 50%, rgba(255, 107, 157, 0.5) 100%),
+                linear-gradient(120deg, transparent 0%, rgba(192, 108, 132, 0.5) 50%, transparent 100%),
+                linear-gradient(180deg, rgba(108, 91, 123, 0.5) 0%, transparent 50%, rgba(108, 91, 123, 0.5) 100%),
+                linear-gradient(240deg, transparent 0%, rgba(53, 92, 125, 0.5) 50%, transparent 100%),
+                linear-gradient(300deg, rgba(42, 157, 143, 0.5) 0%, transparent 50%, rgba(42, 157, 143, 0.5) 100%),
+                linear-gradient(135deg, #FF6B9D 0%, #FFA07A 20%, #FFD700 40%, #98D8C8 60%, #6C5CE7 80%, #FF6B9D 100%);
+            background-attachment: fixed;
+            background-size: 400% 400%, 400% 400%, 400% 400%, 400% 400%, 400% 400%, 200% 200%;
+            animation: wavyBackground 20s ease infinite;
             margin: 0;
             padding: 0;
             min-height: 100vh;
             cursor: pointer;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes wavyBackground {
+            0% {
+                background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 50% 50%, 0% 50%;
+            }
+            25% {
+                background-position: 100% 50%, 0% 50%, 100% 0%, 0% 100%, 0% 0%, 50% 0%;
+            }
+            50% {
+                background-position: 0% 100%, 100% 100%, 50% 50%, 50% 0%, 100% 100%, 100% 50%;
+            }
+            75% {
+                background-position: 100% 0%, 0% 100%, 0% 50%, 100% 50%, 50% 0%, 50% 100%;
+            }
+            100% {
+                background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 50% 50%, 0% 50%;
+            }
         }
 
         .header {
-            background: white;
-            border-radius: 20px;
+            background: transparent;
             padding: 30px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             max-width: 800px;
             margin: 30px auto;
             text-align: center;
             position: sticky;
             top: 20px;
             z-index: 9999;
+            pointer-events: none;
+        }
+
+        .header * {
+            pointer-events: auto;
         }
 
         h1 {
-            color: #667eea;
+            color: white;
             font-size: 2.5em;
             margin: 10px 0;
             animation: bounce 2s infinite;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
         }
 
         .balloon {
@@ -44,44 +80,102 @@
             display: inline-block;
             animation: float 3s ease-in-out infinite;
             margin: 0 10px;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+
+        .balloon:nth-child(1) {
+            filter: hue-rotate(0deg) drop-shadow(0 0 10px rgba(255, 100, 100, 0.8));
         }
 
         .balloon:nth-child(2) {
             animation-delay: 0.5s;
+            filter: hue-rotate(120deg) drop-shadow(0 0 10px rgba(100, 255, 100, 0.8));
         }
 
         .balloon:nth-child(3) {
             animation-delay: 1s;
+            filter: hue-rotate(240deg) drop-shadow(0 0 10px rgba(100, 100, 255, 0.8));
         }
 
         .balloon:nth-child(4) {
             animation-delay: 1.5s;
+            filter: hue-rotate(60deg) drop-shadow(0 0 10px rgba(255, 255, 100, 0.8));
         }
 
         .age {
-            font-size: 4em;
+            font-size: 6em;
             font-weight: bold;
-            color: #764ba2;
-            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700, #ffed4e);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8))
+                    drop-shadow(0 0 40px rgba(255, 215, 0, 0.6))
+                    drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.8));
+            animation: sparkle 3s ease-in-out infinite, bounce 2s infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                background-position: 0% 50%;
+                filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8))
+                        drop-shadow(0 0 40px rgba(255, 215, 0, 0.6))
+                        drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.8));
+            }
+            50% {
+                background-position: 100% 50%;
+                filter: drop-shadow(0 0 30px rgba(255, 215, 0, 1))
+                        drop-shadow(0 0 60px rgba(255, 215, 0, 0.8))
+                        drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.8));
+            }
+        }
+
+        /* תמונת חוגג יום ההולדת */
+        .birthday-photo {
+            width: 225px;
+            height: 225px;
+            border-radius: 50%;
+            border: 6px solid #667eea;
+            object-fit: cover;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            animation: photoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes photoFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-10px) scale(1.05);
+            }
         }
 
         .instructions {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 15px;
-            border-radius: 10px;
-            margin: 20px auto;
-            max-width: 600px;
-            font-size: 1.2em;
-            color: #333;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            position: relative;
+            background: transparent;
+            padding: 20px;
+            margin: 0;
+            max-width: 100%;
+            font-size: 1.1em;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
             z-index: 9999;
+            text-align: center;
+            pointer-events: none;
         }
 
         .sticky-notes-container {
             position: relative;
-            min-height: 400px;
+            min-height: calc(100vh - 400px);
             padding: 20px;
+            padding-bottom: 100px;
         }
 
         .sticky-note {
@@ -395,6 +489,137 @@
             font-weight: bold;
         }
 
+        /* בלונים מרחפים ברקע */
+        .floating-balloon {
+            position: fixed;
+            font-size: 3em;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 15s ease-in infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) translateX(var(--drift, 0)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* כוכבים נוצצים */
+        .sparkle-star {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* קישוטי מסיבה */
+        .party-decoration {
+            position: fixed;
+            font-size: 2.5em;
+            pointer-events: none;
+            z-index: 1;
+            animation: rotate360 8s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes rotate360 {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* אפקטים מפתיעים ומצחיקים */
+        .surprise-effect {
+            position: fixed;
+            font-size: 4em;
+            pointer-events: none;
+            z-index: 2;
+            animation: surpriseBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes surpriseBounce {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            25% {
+                transform: scale(1.3) rotate(-15deg);
+            }
+            50% {
+                transform: scale(0.9) rotate(0deg);
+            }
+            75% {
+                transform: scale(1.2) rotate(15deg);
+            }
+        }
+
+        /* כפיים מרחפות */
+        .clapping-hands {
+            position: fixed;
+            font-size: 3em;
+            pointer-events: none;
+            z-index: 2;
+            animation: clap 1s ease-in-out infinite;
+        }
+
+        @keyframes clap {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* פרצופים מצחיקים */
+        .funny-face {
+            position: fixed;
+            font-size: 5em;
+            pointer-events: none;
+            z-index: 2;
+            animation: wiggle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% {
+                transform: rotate(0deg) translateY(0);
+            }
+            25% {
+                transform: rotate(-10deg) translateY(-10px);
+            }
+            50% {
+                transform: rotate(10deg) translateY(0);
+            }
+            75% {
+                transform: rotate(-5deg) translateY(-5px);
+            }
+        }
+
         /* קונפטי */
         .confetti-particle {
             position: fixed;
@@ -402,6 +627,9 @@
             height: 10px;
             pointer-events: none;
             z-index: 9998;
+            direction: ltr;
+            left: 0;
+            top: 0;
         }
 
         .confetti-circle {
@@ -422,11 +650,13 @@
 
         @keyframes confetti-fall {
             0% {
-                transform: translate(0, 0) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
                 opacity: 1;
             }
             100% {
-                transform: translate(var(--tx, 0), calc(100vh + var(--ty, 0))) rotate(720deg);
+                transform: translate(calc(var(--start-x, 0) + var(--tx, 0)), calc(var(--start-y, 0) + var(--ty, 0) + 80vh)) rotate(720deg);
                 opacity: 0;
             }
         }
@@ -435,6 +665,9 @@
 <body>
     <!-- טעינת הגדרות -->
     <script src="config.js"></script>
+
+    <!-- אלמנטים דקורטיביים -->
+    <div id="decorations-container"></div>
 
     <!-- תג Admin Mode -->
     <div id="adminModeBadge" class="admin-mode-badge">
@@ -452,13 +685,14 @@
             <span class="balloon">🎈</span>
         </div>
 
+        <img src="doron.jpeg" alt="דורון - חוגג יום ההולדת" class="birthday-photo">
+
         <div class="age">9</div>
     </div>
 
     <div class="instructions">
         🎁 לחץ בכל מקום על המסך כדי להוסיף ברכה! 🎁<br>
-        <small style="font-size: 0.8em;">כל משתמש יכול לכתוב ברכה אחת, למקם אותה ולערוך אותה<br>
-        הברכות לא יכולות להסתיר אחת את השנייה 🎯</small>
+        <small style="font-size: 0.8em;">כל משתמש יכול לכתוב ברכה אחת, למקם אותה ולערוך אותה</small>
     </div>
 
     <div class="sticky-notes-container" id="notesContainer"></div>
@@ -585,23 +819,22 @@
                 particle.style.width = size + 'px';
                 particle.style.height = size + 'px';
 
-                // מיקום התחלתי
-                particle.style.left = x + 'px';
-                particle.style.top = y + 'px';
-
-                // כיוון אקראי
-                const angle = Math.random() * Math.PI * 2;
-                const velocity = Math.random() * 200 + 100;
+                // כיוון אקראי - 360 מעלות (כמו זיקוק!)
+                const angle = Math.random() * Math.PI * 2; // זווית אקראית מלאה
+                const velocity = Math.random() * 300 + 150; // מהירות התפוצצות
                 const tx = Math.cos(angle) * velocity;
-                const ty = Math.sin(angle) * velocity - 100;
+                const ty = Math.sin(angle) * velocity; // ללא הפחתה - פיצוץ בכל הכיוונים!
 
                 // משך זמן אקראי
                 const duration = Math.random() * 1 + 2;
                 particle.style.animation = `confetti-fall ${duration}s ease-out forwards`;
 
-                // הוספת טרנספורם מותאם אישית
+                // הוספת מיקום התחלתי וטרנספורם
+                particle.style.setProperty('--start-x', x + 'px');
+                particle.style.setProperty('--start-y', y + 'px');
                 particle.style.setProperty('--tx', tx + 'px');
                 particle.style.setProperty('--ty', ty + 'px');
+                particle.style.transform = `translate(${x}px, ${y}px)`;
 
                 document.body.appendChild(particle);
 
@@ -680,9 +913,9 @@
                 ];
 
                 for (let pos of positions) {
-                    // ודא שהמיקום בתוך המסך
+                    // ודא שהמיקום בתוך המסך (ללא הגבלה למעלה - אפשר ליד התמונה)
                     if (pos.x >= 0 && pos.x <= window.innerWidth - 220 &&
-                        pos.y >= 280 && pos.y <= window.innerHeight - 220) {
+                        pos.y >= 0) {
                         if (isPositionAvailable(pos.x, pos.y, excludeId)) {
                             return pos;
                         }
@@ -820,8 +1053,12 @@
                 return;
             }
 
-            // אם לחצו על header, אל תפתח modal
-            if (e.target.closest('.header') || e.target.closest('.instructions')) {
+            // אם לחצו על אלמנטים ספציפיים בכותרת (תמונה, כותרת, בלונים, מספר), אל תפתח modal
+            if (e.target.closest('.birthday-photo') ||
+                e.target.closest('h1') ||
+                e.target.closest('.balloons') ||
+                e.target.closest('.age') ||
+                e.target.closest('.instructions')) {
                 return;
             }
 
@@ -865,7 +1102,7 @@
                 // יצירת ברכה חדשה
                 // קבלת מיקום הלחיצה
                 let clickX = parseInt(modal.dataset.clickX) || Math.random() * (window.innerWidth - 250);
-                let clickY = parseInt(modal.dataset.clickY) || Math.random() * (window.innerHeight - 250) + 300;
+                let clickY = parseInt(modal.dataset.clickY) || Math.random() * (window.innerHeight - 250);
 
                 // מציאת מיקום פנוי הקרוב ביותר
                 const freePos = findNearestFreePosition(clickX, clickY);
@@ -898,6 +1135,29 @@
             greetings.forEach(greeting => {
                 createStickyNote(greeting);
             });
+
+            // עדכון גובה הקונטיינר לפי הברכות
+            updateContainerHeight();
+        }
+
+        // עדכון גובה הקונטיינר בהתאם לברכות
+        function updateContainerHeight() {
+            if (greetings.length === 0) return;
+
+            const container = document.getElementById('notesContainer');
+            let maxY = 0;
+
+            // מציאת הברכה הכי נמוכה
+            greetings.forEach(greeting => {
+                const noteBottom = greeting.y + 250; // גובה הברכה + מרווח
+                if (noteBottom > maxY) {
+                    maxY = noteBottom;
+                }
+            });
+
+            // עדכון גובה מינימלי של הקונטיינר
+            const minHeight = Math.max(maxY + 100, window.innerHeight - 400);
+            container.style.minHeight = minHeight + 'px';
         }
 
         // יצירת sticky note
@@ -974,11 +1234,11 @@
                     let newX = e.clientX - initialX;
                     let newY = e.clientY - initialY;
 
-                    // מניעת יציאה מהמסך
+                    // מניעת יציאה מהמסך (רק בצדדים ומלמעלה)
                     if (newX < 0) newX = 0;
                     if (newY < 0) newY = 0;
                     if (newX > window.innerWidth - 220) newX = window.innerWidth - 220;
-                    if (newY > window.innerHeight - 220) newY = window.innerHeight - 220;
+                    // אין הגבלה למטה - הדף יתרחב
 
                     // בדיקת התנגשות עם ברכות אחרות
                     if (isPositionAvailable(newX, newY, greeting.id)) {
@@ -1004,6 +1264,7 @@
                     greeting.x = currentX;
                     greeting.y = currentY;
                     saveGreetings();
+                    updateContainerHeight(); // עדכון גובה הקונטיינר
 
                     isDragging = false;
                     element.style.zIndex = 1;
@@ -1138,11 +1399,102 @@ const CONFIG = {
             closeAdminModal();
         }
 
+        // יצירת אלמנטים דקורטיביים של יום הולדת
+        function createBirthdayDecorations() {
+            const container = document.getElementById('decorations-container');
+
+            // בלונים מרחפים
+            const balloonEmojis = ['🎈', '🎈', '🎈', '🎈', '🎈', '🎈'];
+            const balloonColors = ['red', 'blue', 'yellow', 'green', 'purple', 'pink'];
+
+            balloonEmojis.forEach((balloon, index) => {
+                const balloonEl = document.createElement('div');
+                balloonEl.className = 'floating-balloon';
+                balloonEl.textContent = balloon;
+                balloonEl.style.left = `${Math.random() * 100}%`;
+                balloonEl.style.setProperty('--drift', `${(Math.random() - 0.5) * 200}px`);
+                balloonEl.style.animationDelay = `${index * 2}s`;
+                container.appendChild(balloonEl);
+            });
+
+            // כוכבים נוצצים
+            const stars = ['⭐', '✨', '💫', '🌟'];
+            for (let i = 0; i < 15; i++) {
+                const star = document.createElement('div');
+                star.className = 'sparkle-star';
+                star.textContent = stars[Math.floor(Math.random() * stars.length)];
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.fontSize = `${Math.random() * 2 + 1}em`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                container.appendChild(star);
+            }
+
+            // קישוטי מסיבה
+            const decorations = ['🎂', '🎁', '🎊', '🎉', '🧁', '🍰'];
+            for (let i = 0; i < 8; i++) {
+                const deco = document.createElement('div');
+                deco.className = 'party-decoration';
+                deco.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+                deco.style.left = `${Math.random() * 100}%`;
+                deco.style.top = `${Math.random() * 100}%`;
+                deco.style.animationDelay = `${Math.random() * 8}s`;
+                deco.style.animationDuration = `${Math.random() * 5 + 5}s`;
+                container.appendChild(deco);
+            }
+
+            // כפיים מרחפות - מפתיע ומצחיק! 👏
+            const clappingPositions = [
+                {left: '10%', top: '20%'}, {left: '90%', top: '30%'},
+                {left: '30%', top: '70%'}, {left: '70%', top: '60%'},
+                {left: '50%', top: '85%'}, {left: '15%', top: '50%'}
+            ];
+            clappingPositions.forEach((pos, i) => {
+                const clap = document.createElement('div');
+                clap.className = 'clapping-hands';
+                clap.textContent = '👏';
+                clap.style.left = pos.left;
+                clap.style.top = pos.top;
+                clap.style.animationDelay = `${i * 0.3}s`;
+                container.appendChild(clap);
+            });
+
+            // פרצופים מצחיקים 😂🤣😆
+            const funnyFaces = ['😂', '🤣', '😆', '🥳', '🤪', '😜'];
+            for (let i = 0; i < 5; i++) {
+                const face = document.createElement('div');
+                face.className = 'funny-face';
+                face.textContent = funnyFaces[Math.floor(Math.random() * funnyFaces.length)];
+                face.style.left = `${Math.random() * 100}%`;
+                face.style.top = `${Math.random() * 100}%`;
+                face.style.animationDelay = `${Math.random() * 2}s`;
+                container.appendChild(face);
+            }
+
+            // אפקטים מפתיעים - פיצוצים ומסיבות! 💥🎉
+            const surprises = ['💥', '🎉', '🎊', '✨', '🌟', '💫'];
+            for (let i = 0; i < 6; i++) {
+                const surprise = document.createElement('div');
+                surprise.className = 'surprise-effect';
+                surprise.textContent = surprises[i];
+                surprise.style.left = `${15 + i * 15}%`;
+                surprise.style.top = `${20 + (i % 2) * 40}%`;
+                surprise.style.animationDelay = `${i * 0.4}s`;
+                container.appendChild(surprise);
+            }
+        }
+
         // טעינת ברכות בטעינת הדף
         window.onload = async function() {
             // אתחול מזהה משתמש
             currentUserId = getUserId();
             console.log('User ID:', currentUserId);
+
+            // יצירת קישוטים
+            createBirthdayDecorations();
+
+            // אפקטים מפתיעים אקראיים כל 5 שניות!
+            setInterval(createRandomSurprise, 5000);
 
             await loadGreetings();
             // רענון אוטומטי כל 10 שניות כדי לראות ברכות חדשות
@@ -1150,6 +1502,45 @@ const CONFIG = {
                 await loadGreetings();
             }, 10000);
         };
+
+        // יצירת אפקט מפתיע אקראי
+        function createRandomSurprise() {
+            const surprises = ['🎉', '🎊', '💥', '🎈', '🎁', '🍰', '🎂', '🥳', '🤩', '😄', '👏', '🙌', '🎆', '✨', '🌟'];
+            const surprise = document.createElement('div');
+            surprise.textContent = surprises[Math.floor(Math.random() * surprises.length)];
+            surprise.style.position = 'fixed';
+            surprise.style.fontSize = `${Math.random() * 3 + 3}em`;
+            surprise.style.left = `${Math.random() * 90}%`;
+            surprise.style.top = `${Math.random() * 90}%`;
+            surprise.style.pointerEvents = 'none';
+            surprise.style.zIndex = '100';
+            surprise.style.animation = 'surprisePop 2s ease-out forwards';
+
+            document.body.appendChild(surprise);
+
+            // מחיקה אחרי האנימציה
+            setTimeout(() => surprise.remove(), 2000);
+        }
+
+        // הוספת אנימציית pop לאפקט
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes surprisePop {
+                0% {
+                    transform: scale(0) rotate(0deg);
+                    opacity: 0;
+                }
+                50% {
+                    transform: scale(1.5) rotate(180deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(0.5) rotate(360deg) translateY(-100px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>
