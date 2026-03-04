@@ -5,36 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>יום הולדת 9 לדורון</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Arial', sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             margin: 0;
             padding: 0;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
+            cursor: pointer;
+            overflow-x: hidden;
         }
 
-        .container {
+        .header {
             background: white;
             border-radius: 20px;
-            padding: 50px;
+            padding: 30px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             max-width: 800px;
-            margin: 20px;
+            margin: 30px auto;
+            text-align: center;
+            position: relative;
+            z-index: 10;
         }
 
         h1 {
             color: #667eea;
-            font-size: 3em;
-            margin-bottom: 20px;
+            font-size: 2.5em;
+            margin: 10px 0;
             animation: bounce 2s infinite;
         }
 
         .balloon {
-            font-size: 4em;
+            font-size: 3em;
             display: inline-block;
             animation: float 3s ease-in-out infinite;
             margin: 0 10px;
@@ -52,18 +57,157 @@
             animation-delay: 1.5s;
         }
 
-        .message {
-            font-size: 1.5em;
-            color: #333;
-            margin: 30px 0;
-            line-height: 1.6;
-        }
-
         .age {
-            font-size: 6em;
+            font-size: 4em;
             font-weight: bold;
             color: #764ba2;
             text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 600px;
+            font-size: 1.2em;
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .sticky-notes-container {
+            position: relative;
+            min-height: 400px;
+            padding: 20px;
+        }
+
+        .sticky-note {
+            position: absolute;
+            width: 200px;
+            min-height: 200px;
+            padding: 20px;
+            background: #feff9c;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+            transform: rotate(-2deg);
+            cursor: move;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Segoe Print', 'Comic Sans MS', cursive;
+            z-index: 1;
+        }
+
+        .sticky-note:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.4);
+            z-index: 100;
+        }
+
+        .sticky-note-header {
+            font-weight: bold;
+            font-size: 1em;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+
+        .sticky-note-message {
+            font-size: 0.95em;
+            line-height: 1.4;
+            color: #222;
+            word-wrap: break-word;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .modal-content h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: 'Arial', sans-serif;
+            direction: rtl;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: 'Segoe Print', 'Comic Sans MS', cursive;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-submit {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+        }
+
+        .btn-cancel {
+            background: #ccc;
+            color: #333;
+        }
+
+        .btn-cancel:hover {
+            background: #bbb;
         }
 
         @keyframes bounce {
@@ -84,24 +228,32 @@
             }
         }
 
-        .confetti {
-            position: fixed;
-            width: 10px;
-            height: 10px;
-            background: #f0f;
-            position: absolute;
-            animation: confetti-fall 3s linear infinite;
-        }
-
-        @keyframes confetti-fall {
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
             to {
-                transform: translateY(100vh) rotate(360deg);
+                transform: translateY(0);
+                opacity: 1;
             }
         }
+
+        /* צבעים שונים ל-sticky notes */
+        .color-1 { background: #feff9c; }
+        .color-2 { background: #ff7eb9; }
+        .color-3 { background: #7afcff; }
+        .color-4 { background: #ffc6ff; }
+        .color-5 { background: #bdb2ff; }
+        .color-6 { background: #a0c4ff; }
+        .color-7 { background: #caffbf; }
+        .color-8 { background: #ffd6a5; }
+        .color-9 { background: #fdffb6; }
+        .color-10 { background: #ffadad; }
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="header">
         <h1>🎉 יום הולדת 9 לדורון 🎉</h1>
 
         <div class="balloons">
@@ -112,12 +264,242 @@
         </div>
 
         <div class="age">9</div>
+    </div>
 
-        <div class="message">
-            <p>🎂 מזל טוב ליום ההולדת! 🎂</p>
-            <p>שתהיה שנה מלאה בשמחה, הצלחה והרפתקאות!</p>
-            <p>🎁✨🎊</p>
+    <div class="instructions">
+        🎁 לחץ בכל מקום על המסך כדי להוסיף ברכה! 🎁
+    </div>
+
+    <div class="sticky-notes-container" id="notesContainer"></div>
+
+    <!-- Modal לטופס הברכה -->
+    <div id="greetingModal" class="modal">
+        <div class="modal-content">
+            <h2>🎊 כתוב ברכה לדורון 🎊</h2>
+            <form id="greetingForm">
+                <div class="form-group">
+                    <label for="name">השם שלך:</label>
+                    <input type="text" id="name" name="name" required placeholder="לדוגמה: שרה">
+                </div>
+
+                <div class="form-group">
+                    <label for="relation">קירבה:</label>
+                    <select id="relation" name="relation" required>
+                        <option value="">בחר...</option>
+                        <option value="חבר">חבר</option>
+                        <option value="חברה">חברה</option>
+                        <option value="אחות">אחות</option>
+                        <option value="אח">אח</option>
+                        <option value="אמא">אמא</option>
+                        <option value="אבא">אבא</option>
+                        <option value="סבתא">סבתא</option>
+                        <option value="סבא">סבא</option>
+                        <option value="דודה">דודה</option>
+                        <option value="דוד">דוד</option>
+                        <option value="משפחה">משפחה</option>
+                        <option value="מורה">מורה</option>
+                        <option value="שכן">שכן</option>
+                        <option value="אחר">אחר</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">הברכה:</label>
+                    <textarea id="message" name="message" required placeholder="כתוב כאן את הברכה שלך לדורון..."></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-submit">📝 הוסף ברכה</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal()">ביטול</button>
+                </div>
+            </form>
         </div>
     </div>
+
+    <script>
+        // מערך צבעים
+        const colors = ['color-1', 'color-2', 'color-3', 'color-4', 'color-5',
+                       'color-6', 'color-7', 'color-8', 'color-9', 'color-10'];
+        let colorIndex = 0;
+        let greetings = [];
+
+        // טעינת ברכות מ-localStorage
+        function loadGreetings() {
+            const saved = localStorage.getItem('doronGreetings');
+            if (saved) {
+                greetings = JSON.parse(saved);
+                renderGreetings();
+            }
+        }
+
+        // שמירת ברכות ל-localStorage
+        function saveGreetings() {
+            localStorage.setItem('doronGreetings', JSON.stringify(greetings));
+        }
+
+        // פתיחת modal
+        function openModal(x, y) {
+            const modal = document.getElementById('greetingModal');
+            modal.style.display = 'block';
+            modal.dataset.clickX = x;
+            modal.dataset.clickY = y;
+        }
+
+        // סגירת modal
+        function closeModal() {
+            const modal = document.getElementById('greetingModal');
+            modal.style.display = 'none';
+            document.getElementById('greetingForm').reset();
+        }
+
+        // האזנה ללחיצה על המסך
+        document.body.addEventListener('click', function(e) {
+            // אם לחצו על modal או על sticky note, אל תפתח modal חדש
+            if (e.target.closest('.modal-content') || e.target.closest('.sticky-note')) {
+                return;
+            }
+
+            // אם לחצו על header, אל תפתח modal
+            if (e.target.closest('.header') || e.target.closest('.instructions')) {
+                return;
+            }
+
+            openModal(e.clientX, e.clientY);
+        });
+
+        // סגירת modal בלחיצה מחוץ לו
+        window.onclick = function(event) {
+            const modal = document.getElementById('greetingModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // טיפול בשליחת הטופס
+        document.getElementById('greetingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const modal = document.getElementById('greetingModal');
+            const name = document.getElementById('name').value;
+            const relation = document.getElementById('relation').value;
+            const message = document.getElementById('message').value;
+
+            // קבלת מיקום הלחיצה
+            const clickX = parseInt(modal.dataset.clickX) || Math.random() * (window.innerWidth - 250);
+            const clickY = parseInt(modal.dataset.clickY) || Math.random() * (window.innerHeight - 250) + 200;
+
+            // יצירת ברכה חדשה
+            const greeting = {
+                id: Date.now(),
+                name: name,
+                relation: relation,
+                message: message,
+                x: clickX,
+                y: clickY,
+                color: colors[colorIndex % colors.length]
+            };
+
+            colorIndex++;
+            greetings.push(greeting);
+            saveGreetings();
+            renderGreetings();
+            closeModal();
+        });
+
+        // הצגת כל הברכות
+        function renderGreetings() {
+            const container = document.getElementById('notesContainer');
+            container.innerHTML = '';
+
+            greetings.forEach(greeting => {
+                createStickyNote(greeting);
+            });
+        }
+
+        // יצירת sticky note
+        function createStickyNote(greeting) {
+            const note = document.createElement('div');
+            note.className = `sticky-note ${greeting.color}`;
+            note.style.left = greeting.x + 'px';
+            note.style.top = greeting.y + 'px';
+
+            // רוטציה אקראית קלה
+            const rotation = (Math.random() - 0.5) * 10;
+            note.style.transform = `rotate(${rotation}deg)`;
+
+            note.innerHTML = `
+                <div class="sticky-note-header">
+                    ${greeting.name} (${greeting.relation})
+                </div>
+                <div class="sticky-note-message">
+                    ${greeting.message}
+                </div>
+            `;
+
+            // אפשרות לגרור את ה-note
+            makeDraggable(note, greeting);
+
+            document.getElementById('notesContainer').appendChild(note);
+        }
+
+        // הפיכת sticky note לניתן לגרירה
+        function makeDraggable(element, greeting) {
+            let isDragging = false;
+            let currentX;
+            let currentY;
+            let initialX;
+            let initialY;
+
+            element.addEventListener('mousedown', dragStart);
+
+            function dragStart(e) {
+                if (e.target.closest('.modal-content')) return;
+
+                isDragging = true;
+                element.style.zIndex = 1000;
+
+                initialX = e.clientX - greeting.x;
+                initialY = e.clientY - greeting.y;
+
+                document.addEventListener('mousemove', drag);
+                document.addEventListener('mouseup', dragEnd);
+
+                e.stopPropagation(); // מונע פתיחת modal חדש
+            }
+
+            function drag(e) {
+                if (isDragging) {
+                    e.preventDefault();
+                    currentX = e.clientX - initialX;
+                    currentY = e.clientY - initialY;
+
+                    element.style.left = currentX + 'px';
+                    element.style.top = currentY + 'px';
+                }
+            }
+
+            function dragEnd(e) {
+                if (isDragging) {
+                    initialX = currentX;
+                    initialY = currentY;
+
+                    greeting.x = currentX;
+                    greeting.y = currentY;
+                    saveGreetings();
+
+                    isDragging = false;
+                    element.style.zIndex = 1;
+
+                    document.removeEventListener('mousemove', drag);
+                    document.removeEventListener('mouseup', dragEnd);
+                }
+            }
+        }
+
+        // טעינת ברכות בטעינת הדף
+        window.onload = function() {
+            loadGreetings();
+        };
+    </script>
 </body>
 </html>
