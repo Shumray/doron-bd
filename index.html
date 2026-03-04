@@ -27,8 +27,9 @@
             max-width: 800px;
             margin: 30px auto;
             text-align: center;
-            position: relative;
-            z-index: 10;
+            position: sticky;
+            top: 20px;
+            z-index: 9999;
         }
 
         h1 {
@@ -73,6 +74,8 @@
             font-size: 1.2em;
             color: #333;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 9999;
         }
 
         .sticky-notes-container {
@@ -90,15 +93,21 @@
             box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
             transform: rotate(-2deg);
             cursor: move;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.1s;
             font-family: 'Segoe Print', 'Comic Sans MS', cursive;
             z-index: 1;
+            max-width: 200px;
+        }
+
+        .sticky-note.dragging-blocked {
+            opacity: 0.6;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
         }
 
         .sticky-note:hover {
             transform: rotate(0deg) scale(1.05);
             box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.4);
-            z-index: 100;
+            z-index: 50;
         }
 
         .sticky-note-header {
@@ -120,7 +129,7 @@
         .modal {
             display: none;
             position: fixed;
-            z-index: 1000;
+            z-index: 10000;
             left: 0;
             top: 0;
             width: 100%;
@@ -250,9 +259,189 @@
         .color-8 { background: #ffd6a5; }
         .color-9 { background: #fdffb6; }
         .color-10 { background: #ffadad; }
+
+        /* כפתור Admin מוסתר */
+        .admin-btn {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            width: 30px;
+            height: 30px;
+            background: transparent;
+            border: none;
+            opacity: 0.1;
+            cursor: pointer;
+            z-index: 10000;
+        }
+
+        .admin-btn:hover {
+            opacity: 0.3;
+        }
+
+        /* תג Admin Mode */
+        .admin-mode-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 10001;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            animation: slideInFromTop 0.5s ease-out;
+        }
+
+        .admin-mode-badge.visible {
+            display: flex;
+        }
+
+        .admin-mode-badge .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .admin-mode-badge .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        @keyframes slideInFromTop {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* כפתור עריכה ב-sticky note */
+        .edit-btn {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            font-size: 14px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .sticky-note:hover .edit-btn {
+            display: flex;
+        }
+
+        .edit-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: scale(1.1);
+        }
+
+        /* כפתור מחיקה ב-sticky note */
+        .delete-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 100, 100, 0.8);
+            border: 1px solid #ff6666;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            font-size: 14px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            color: white;
+        }
+
+        .sticky-note:hover .delete-btn {
+            display: flex;
+        }
+
+        .delete-btn:hover {
+            background: rgba(255, 50, 50, 0.95);
+            transform: scale(1.1);
+        }
+
+        /* sticky note שלא ניתן לגרירה */
+        .sticky-note.not-draggable {
+            cursor: default;
+        }
+
+        .user-limit-message {
+            background: rgba(255, 200, 100, 0.9);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        /* קונפטי */
+        .confetti-particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        .confetti-circle {
+            border-radius: 50%;
+        }
+
+        .confetti-square {
+            border-radius: 2px;
+        }
+
+        .confetti-triangle {
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 10px solid;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx, 0), calc(100vh + var(--ty, 0))) rotate(720deg);
+                opacity: 0;
+            }
+        }
     </style>
 </head>
 <body>
+    <!-- טעינת הגדרות -->
+    <script src="config.js"></script>
+
+    <!-- תג Admin Mode -->
+    <div id="adminModeBadge" class="admin-mode-badge">
+        <span>👑 Admin Mode</span>
+        <button class="logout-btn" onclick="logoutAdmin()">יציאה</button>
+    </div>
+
     <div class="header">
         <h1>🎉 יום הולדת 9 לדורון 🎉</h1>
 
@@ -267,7 +456,9 @@
     </div>
 
     <div class="instructions">
-        🎁 לחץ בכל מקום על המסך כדי להוסיף ברכה! 🎁
+        🎁 לחץ בכל מקום על המסך כדי להוסיף ברכה! 🎁<br>
+        <small style="font-size: 0.8em;">כל משתמש יכול לכתוב ברכה אחת, למקם אותה ולערוך אותה<br>
+        הברכות לא יכולות להסתיר אחת את השנייה 🎯</small>
     </div>
 
     <div class="sticky-notes-container" id="notesContainer"></div>
@@ -316,15 +507,230 @@
         </div>
     </div>
 
+    <!-- Modal להגדרות Admin -->
+    <div id="adminModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>🔐 הגדרות Admin</h2>
+            <div class="form-group">
+                <label>סיסמת Admin:</label>
+                <input type="password" id="adminPassword" placeholder="הזן סיסמה">
+            </div>
+            <div id="adminPanel" style="display: none;">
+                <div class="form-group">
+                    <label>Dropbox Access Token:</label>
+                    <input type="text" id="adminToken" placeholder="הזן Access Token חדש">
+                </div>
+                <div class="form-group">
+                    <label>סיסמת Admin חדשה (אופציונלי):</label>
+                    <input type="password" id="newAdminPassword" placeholder="הזן סיסמה חדשה">
+                </div>
+                <div class="button-group">
+                    <button onclick="saveAdminSettings()" class="btn-submit">💾 שמור הגדרות</button>
+                </div>
+            </div>
+            <div class="button-group">
+                <button onclick="checkAdminPassword()" class="btn-submit">🔓 התחבר</button>
+                <button onclick="closeAdminModal()" class="btn-cancel">סגור</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- כפתור Admin מוסתר -->
+    <button class="admin-btn" onclick="openAdminModal()" title="Admin">⚙️</button>
+
     <script>
+        // טעינת הגדרות מ-config.js
+        let DROPBOX_ACCESS_TOKEN = typeof CONFIG !== 'undefined' ? CONFIG.DROPBOX_ACCESS_TOKEN : 'YOUR_DROPBOX_ACCESS_TOKEN_HERE';
+        let ADMIN_PASSWORD = typeof CONFIG !== 'undefined' ? CONFIG.ADMIN_PASSWORD : 'admin123';
+        const DROPBOX_FILE_PATH = '/doron-birthday-greetings.json';
+
         // מערך צבעים
         const colors = ['color-1', 'color-2', 'color-3', 'color-4', 'color-5',
                        'color-6', 'color-7', 'color-8', 'color-9', 'color-10'];
         let colorIndex = 0;
         let greetings = [];
+        let isAdminMode = false;
+        let currentUserId = null;
 
-        // טעינת ברכות מ-localStorage
-        function loadGreetings() {
+        // צבעי קונפטי
+        const confettiColors = [
+            '#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#6c5ce7',
+            '#fd79a8', '#fdcb6e', '#00b894', '#e17055', '#74b9ff',
+            '#a29bfe', '#ffeaa7', '#fab1a0', '#ff7675', '#55efc4'
+        ];
+
+        // יצירת קונפטי
+        function createConfetti(x, y) {
+            const particleCount = 30; // מספר חלקיקים
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'confetti-particle';
+
+                // בחירת צורה אקראית
+                const shapes = ['confetti-circle', 'confetti-square', 'confetti-triangle'];
+                const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
+                particle.classList.add(randomShape);
+
+                // בחירת צבע אקראי
+                const randomColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                if (randomShape === 'confetti-triangle') {
+                    particle.style.borderBottomColor = randomColor;
+                } else {
+                    particle.style.backgroundColor = randomColor;
+                }
+
+                // גודל אקראי
+                const size = Math.random() * 10 + 5;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+
+                // מיקום התחלתי
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+
+                // כיוון אקראי
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 200 + 100;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 100;
+
+                // משך זמן אקראי
+                const duration = Math.random() * 1 + 2;
+                particle.style.animation = `confetti-fall ${duration}s ease-out forwards`;
+
+                // הוספת טרנספורם מותאם אישית
+                particle.style.setProperty('--tx', tx + 'px');
+                particle.style.setProperty('--ty', ty + 'px');
+
+                document.body.appendChild(particle);
+
+                // מחיקת החלקיק אחרי האנימציה
+                setTimeout(() => {
+                    particle.remove();
+                }, duration * 1000);
+            }
+        }
+
+        // יצירת/טעינת מזהה משתמש ייחודי
+        function getUserId() {
+            let userId = localStorage.getItem('doron_user_id');
+            if (!userId) {
+                // יצירת ID ייחודי על בסיס timestamp + random
+                userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                localStorage.setItem('doron_user_id', userId);
+            }
+            return userId;
+        }
+
+        // בדיקה אם למשתמש כבר יש ברכה
+        function getUserGreeting(userId) {
+            return greetings.find(g => g.userId === userId);
+        }
+
+        // בדיקה אם המשתמש יכול להוסיף ברכה
+        function canAddGreeting() {
+            if (isAdminMode) return true;
+            return !getUserGreeting(currentUserId);
+        }
+
+        // בדיקת התנגשות בין שני sticky notes
+        function checkCollision(x1, y1, x2, y2, width = 200, height = 200) {
+            // הוספת מרווח של 10px בין הפתקים
+            const margin = 10;
+            return !(x1 + width + margin < x2 ||
+                    x2 + width + margin < x1 ||
+                    y1 + height + margin < y2 ||
+                    y2 + height + margin < y1);
+        }
+
+        // בדיקה אם מיקום פנוי
+        function isPositionAvailable(x, y, excludeId = null) {
+            for (let greeting of greetings) {
+                if (greeting.id === excludeId) continue; // דלג על הברכה הנוכחית בעריכה
+                if (checkCollision(x, y, greeting.x, greeting.y)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // מציאת המיקום הפנוי הקרוב ביותר
+        function findNearestFreePosition(desiredX, desiredY, excludeId = null) {
+            // אם המיקום המבוקש פנוי - השתמש בו
+            if (isPositionAvailable(desiredX, desiredY, excludeId)) {
+                return { x: desiredX, y: desiredY };
+            }
+
+            // חיפוש ספירלי למיקום פנוי
+            const step = 20;
+            const maxRadius = 500;
+
+            for (let radius = step; radius < maxRadius; radius += step) {
+                // בדיקת 8 כיוונים סביב הנקודה המבוקשת
+                const positions = [
+                    { x: desiredX + radius, y: desiredY },
+                    { x: desiredX - radius, y: desiredY },
+                    { x: desiredX, y: desiredY + radius },
+                    { x: desiredX, y: desiredY - radius },
+                    { x: desiredX + radius, y: desiredY + radius },
+                    { x: desiredX + radius, y: desiredY - radius },
+                    { x: desiredX - radius, y: desiredY + radius },
+                    { x: desiredX - radius, y: desiredY - radius }
+                ];
+
+                for (let pos of positions) {
+                    // ודא שהמיקום בתוך המסך
+                    if (pos.x >= 0 && pos.x <= window.innerWidth - 220 &&
+                        pos.y >= 280 && pos.y <= window.innerHeight - 220) {
+                        if (isPositionAvailable(pos.x, pos.y, excludeId)) {
+                            return pos;
+                        }
+                    }
+                }
+            }
+
+            // אם לא נמצא מקום - החזר את המיקום המבוקש בכל זאת
+            return { x: desiredX, y: desiredY };
+        }
+
+        // טעינת ברכות מ-Dropbox
+        async function loadGreetings() {
+            try {
+                const response = await fetch('https://content.dropboxapi.com/2/files/download', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${DROPBOX_ACCESS_TOKEN}`,
+                        'Dropbox-API-Arg': JSON.stringify({
+                            'path': DROPBOX_FILE_PATH
+                        })
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    greetings = data.greetings || [];
+                    colorIndex = data.colorIndex || 0;
+                    renderGreetings();
+                } else if (response.status === 409) {
+                    // הקובץ לא קיים עדיין - זה בסדר, נתחיל עם מערך ריק
+                    console.log('No greetings file yet, starting fresh');
+                    greetings = [];
+                    colorIndex = 0;
+                } else {
+                    console.error('Error loading from Dropbox:', response.status);
+                    // נסיון לטעון מ-localStorage כגיבוי
+                    loadFromLocalStorage();
+                }
+            } catch (error) {
+                console.error('Error loading greetings:', error);
+                // נסיון לטעון מ-localStorage כגיבוי
+                loadFromLocalStorage();
+            }
+        }
+
+        // גיבוי - טעינה מ-localStorage
+        function loadFromLocalStorage() {
             const saved = localStorage.getItem('doronGreetings');
             if (saved) {
                 greetings = JSON.parse(saved);
@@ -332,14 +738,64 @@
             }
         }
 
-        // שמירת ברכות ל-localStorage
-        function saveGreetings() {
+        // שמירת ברכות ל-Dropbox
+        async function saveGreetings() {
+            // גיבוי מקומי
             localStorage.setItem('doronGreetings', JSON.stringify(greetings));
+
+            try {
+                const data = {
+                    greetings: greetings,
+                    colorIndex: colorIndex,
+                    lastUpdated: new Date().toISOString()
+                };
+
+                const response = await fetch('https://content.dropboxapi.com/2/files/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${DROPBOX_ACCESS_TOKEN}`,
+                        'Dropbox-API-Arg': JSON.stringify({
+                            'path': DROPBOX_FILE_PATH,
+                            'mode': 'overwrite',
+                            'autorename': false,
+                            'mute': false
+                        }),
+                        'Content-Type': 'application/octet-stream'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    console.error('Error saving to Dropbox:', response.status);
+                }
+            } catch (error) {
+                console.error('Error saving greetings:', error);
+            }
         }
 
         // פתיחת modal
-        function openModal(x, y) {
+        function openModal(x, y, editingGreeting = null) {
+            // בדיקה אם המשתמש יכול להוסיף ברכה
+            if (!editingGreeting && !canAddGreeting()) {
+                // המשתמש כבר כתב ברכה - לא עושים כלום
+                return;
+            }
+
             const modal = document.getElementById('greetingModal');
+            const form = document.getElementById('greetingForm');
+
+            // אם זה עריכה, מלא את הפרטים הקיימים
+            if (editingGreeting) {
+                document.getElementById('name').value = editingGreeting.name;
+                document.getElementById('relation').value = editingGreeting.relation;
+                document.getElementById('message').value = editingGreeting.message;
+                form.dataset.editingId = editingGreeting.id;
+                modal.querySelector('h2').textContent = '✏️ ערוך את הברכה שלך';
+            } else {
+                form.dataset.editingId = '';
+                modal.querySelector('h2').textContent = '🎊 כתוב ברכה לדורון 🎊';
+            }
+
             modal.style.display = 'block';
             modal.dataset.clickX = x;
             modal.dataset.clickY = y;
@@ -350,10 +806,15 @@
             const modal = document.getElementById('greetingModal');
             modal.style.display = 'none';
             document.getElementById('greetingForm').reset();
+            document.getElementById('greetingForm').dataset.editingId = '';
+            modal.querySelector('h2').textContent = '🎊 כתוב ברכה לדורון 🎊';
         }
 
         // האזנה ללחיצה על המסך
         document.body.addEventListener('click', function(e) {
+            // יצירת קונפטי בכל לחיצה! 🎉
+            createConfetti(e.clientX, e.clientY);
+
             // אם לחצו על modal או על sticky note, אל תפתח modal חדש
             if (e.target.closest('.modal-content') || e.target.closest('.sticky-note')) {
                 return;
@@ -361,6 +822,11 @@
 
             // אם לחצו על header, אל תפתח modal
             if (e.target.closest('.header') || e.target.closest('.instructions')) {
+                return;
+            }
+
+            // אם לחצו על כפתור admin או תג admin, אל תפתח modal
+            if (e.target.closest('.admin-btn') || e.target.closest('.admin-mode-badge')) {
                 return;
             }
 
@@ -380,27 +846,45 @@
             e.preventDefault();
 
             const modal = document.getElementById('greetingModal');
+            const form = document.getElementById('greetingForm');
+            const editingId = form.dataset.editingId;
+
             const name = document.getElementById('name').value;
             const relation = document.getElementById('relation').value;
             const message = document.getElementById('message').value;
 
-            // קבלת מיקום הלחיצה
-            const clickX = parseInt(modal.dataset.clickX) || Math.random() * (window.innerWidth - 250);
-            const clickY = parseInt(modal.dataset.clickY) || Math.random() * (window.innerHeight - 250) + 200;
+            if (editingId) {
+                // עריכת ברכה קיימת
+                const greetingIndex = greetings.findIndex(g => g.id == editingId);
+                if (greetingIndex !== -1) {
+                    greetings[greetingIndex].name = name;
+                    greetings[greetingIndex].relation = relation;
+                    greetings[greetingIndex].message = message;
+                }
+            } else {
+                // יצירת ברכה חדשה
+                // קבלת מיקום הלחיצה
+                let clickX = parseInt(modal.dataset.clickX) || Math.random() * (window.innerWidth - 250);
+                let clickY = parseInt(modal.dataset.clickY) || Math.random() * (window.innerHeight - 250) + 300;
 
-            // יצירת ברכה חדשה
-            const greeting = {
-                id: Date.now(),
-                name: name,
-                relation: relation,
-                message: message,
-                x: clickX,
-                y: clickY,
-                color: colors[colorIndex % colors.length]
-            };
+                // מציאת מיקום פנוי הקרוב ביותר
+                const freePos = findNearestFreePosition(clickX, clickY);
 
-            colorIndex++;
-            greetings.push(greeting);
+                const greeting = {
+                    id: Date.now(),
+                    name: name,
+                    relation: relation,
+                    message: message,
+                    x: freePos.x,
+                    y: freePos.y,
+                    color: colors[colorIndex % colors.length],
+                    userId: currentUserId  // הוספת מזהה משתמש
+                };
+
+                colorIndex++;
+                greetings.push(greeting);
+            }
+
             saveGreetings();
             renderGreetings();
             closeModal();
@@ -427,7 +911,22 @@
             const rotation = (Math.random() - 0.5) * 10;
             note.style.transform = `rotate(${rotation}deg)`;
 
+            // בדיקה אם המשתמש יכול לערוך/למחוק/לגרור את הברכה הזו
+            const canEdit = isAdminMode || greeting.userId === currentUserId;
+            const canDelete = isAdminMode; // רק admin יכול למחוק
+            const canDrag = isAdminMode || greeting.userId === currentUserId;
+
+            // אם לא ניתן לגרירה - שנה את הסמן
+            if (!canDrag) {
+                note.classList.add('not-draggable');
+            }
+
+            const editButton = canEdit ? `<button class="edit-btn" onclick="editGreeting(${greeting.id}); event.stopPropagation();">✏️</button>` : '';
+            const deleteButton = canDelete ? `<button class="delete-btn" onclick="deleteGreeting(${greeting.id}); event.stopPropagation();">🗑️</button>` : '';
+
             note.innerHTML = `
+                ${editButton}
+                ${deleteButton}
                 <div class="sticky-note-header">
                     ${greeting.name} (${greeting.relation})
                 </div>
@@ -436,8 +935,10 @@
                 </div>
             `;
 
-            // אפשרות לגרור את ה-note
-            makeDraggable(note, greeting);
+            // אפשרות לגרור את ה-note רק אם המשתמש מורשה
+            if (canDrag) {
+                makeDraggable(note, greeting);
+            }
 
             document.getElementById('notesContainer').appendChild(note);
         }
@@ -445,8 +946,8 @@
         // הפיכת sticky note לניתן לגרירה
         function makeDraggable(element, greeting) {
             let isDragging = false;
-            let currentX;
-            let currentY;
+            let currentX = greeting.x;
+            let currentY = greeting.y;
             let initialX;
             let initialY;
 
@@ -456,7 +957,7 @@
                 if (e.target.closest('.modal-content')) return;
 
                 isDragging = true;
-                element.style.zIndex = 1000;
+                element.style.zIndex = 100;
 
                 initialX = e.clientX - greeting.x;
                 initialY = e.clientY - greeting.y;
@@ -470,16 +971,33 @@
             function drag(e) {
                 if (isDragging) {
                     e.preventDefault();
-                    currentX = e.clientX - initialX;
-                    currentY = e.clientY - initialY;
+                    let newX = e.clientX - initialX;
+                    let newY = e.clientY - initialY;
 
-                    element.style.left = currentX + 'px';
-                    element.style.top = currentY + 'px';
+                    // מניעת יציאה מהמסך
+                    if (newX < 0) newX = 0;
+                    if (newY < 0) newY = 0;
+                    if (newX > window.innerWidth - 220) newX = window.innerWidth - 220;
+                    if (newY > window.innerHeight - 220) newY = window.innerHeight - 220;
+
+                    // בדיקת התנגשות עם ברכות אחרות
+                    if (isPositionAvailable(newX, newY, greeting.id)) {
+                        currentX = newX;
+                        currentY = newY;
+                        element.style.left = currentX + 'px';
+                        element.style.top = currentY + 'px';
+                        element.classList.remove('dragging-blocked');
+                    } else {
+                        // אינדיקציה ויזואלית שהמיקום תפוס
+                        element.classList.add('dragging-blocked');
+                    }
                 }
             }
 
             function dragEnd(e) {
                 if (isDragging) {
+                    element.classList.remove('dragging-blocked');
+
                     initialX = currentX;
                     initialY = currentY;
 
@@ -496,9 +1014,141 @@
             }
         }
 
+        // עריכת ברכה
+        function editGreeting(greetingId) {
+            const greeting = greetings.find(g => g.id === greetingId);
+            if (!greeting) return;
+
+            // בדיקה שהמשתמש מורשה לערוך
+            if (!isAdminMode && greeting.userId !== currentUserId) {
+                alert('אתה יכול לערוך רק את הברכה שלך!');
+                return;
+            }
+
+            // פתיחת modal במצב עריכה
+            openModal(greeting.x, greeting.y, greeting);
+        }
+
+        // מחיקת ברכה (רק Admin)
+        function deleteGreeting(greetingId) {
+            if (!isAdminMode) {
+                alert('רק Admin יכול למחוק ברכות!');
+                return;
+            }
+
+            const greeting = greetings.find(g => g.id === greetingId);
+            if (!greeting) return;
+
+            // בקשת אישור
+            const confirmMessage = `האם אתה בטוח שברצונך למחוק את הברכה של ${greeting.name}?\n\n"${greeting.message}"\n\nפעולה זו היא בלתי הפיכה!`;
+
+            if (confirm(confirmMessage)) {
+                // מחיקה מהמערך
+                greetings = greetings.filter(g => g.id !== greetingId);
+
+                // שמירה וריענון
+                saveGreetings();
+                renderGreetings();
+
+                alert('✅ הברכה נמחקה בהצלחה!');
+            }
+        }
+
+        // פונקציות Admin
+        function openAdminModal() {
+            document.getElementById('adminModal').style.display = 'block';
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').style.display = 'none';
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        function checkAdminPassword() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('adminPanel').style.display = 'block';
+                document.getElementById('adminToken').value = DROPBOX_ACCESS_TOKEN;
+                isAdminMode = true;
+                showAdminBadge();
+                alert('✅ התחברת בהצלחה כ-Admin!\nכעת תוכל להוסיף כמה ברכות שתרצה ולערוך כל ברכה.');
+                renderGreetings(); // רענון כדי להציג כפתורי עריכה על כל הברכות
+                closeAdminModal();
+            } else {
+                alert('❌ סיסמה שגויה!');
+            }
+        }
+
+        // הצגת תג Admin Mode
+        function showAdminBadge() {
+            const badge = document.getElementById('adminModeBadge');
+            badge.classList.add('visible');
+        }
+
+        // הסתרת תג Admin Mode
+        function hideAdminBadge() {
+            const badge = document.getElementById('adminModeBadge');
+            badge.classList.remove('visible');
+        }
+
+        // יציאה ממצב Admin
+        function logoutAdmin() {
+            if (confirm('האם אתה בטוח שברצונך לצאת ממצב Admin?')) {
+                isAdminMode = false;
+                hideAdminBadge();
+                renderGreetings(); // רענון כדי להסתיר כפתורי עריכה של אחרים
+                alert('✅ יצאת ממצב Admin בהצלחה!');
+            }
+        }
+
+        function saveAdminSettings() {
+            const newToken = document.getElementById('adminToken').value;
+            const newPassword = document.getElementById('newAdminPassword').value;
+
+            if (newToken && newToken !== 'YOUR_DROPBOX_ACCESS_TOKEN_HERE') {
+                DROPBOX_ACCESS_TOKEN = newToken;
+            }
+
+            if (newPassword) {
+                ADMIN_PASSWORD = newPassword;
+            }
+
+            // יצירת תוכן קובץ config.js חדש
+            const configContent = `// קובץ הגדרות - אל תעלה לGitHub!
+const CONFIG = {
+    DROPBOX_ACCESS_TOKEN: '${DROPBOX_ACCESS_TOKEN}',
+    ADMIN_PASSWORD: '${ADMIN_PASSWORD}'
+};`;
+
+            // הצגת ההוראות למשתמש
+            alert('✅ ההגדרות עודכנו!\n\n' +
+                  '📝 עכשיו עדכן את קובץ config.js עם התוכן הבא:\n\n' +
+                  'פתח את config.js והחלף את כל התוכן בזה:\n\n' +
+                  configContent + '\n\n' +
+                  '💾 שמור את הקובץ ורענן את הדף');
+
+            // העתקה ללוח אם אפשר
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(configContent).then(() => {
+                    alert('📋 התוכן הועתק ללוח! הדבק אותו בקובץ config.js');
+                });
+            }
+
+            closeAdminModal();
+        }
+
         // טעינת ברכות בטעינת הדף
-        window.onload = function() {
-            loadGreetings();
+        window.onload = async function() {
+            // אתחול מזהה משתמש
+            currentUserId = getUserId();
+            console.log('User ID:', currentUserId);
+
+            await loadGreetings();
+            // רענון אוטומטי כל 10 שניות כדי לראות ברכות חדשות
+            setInterval(async () => {
+                await loadGreetings();
+            }, 10000);
         };
     </script>
 </body>
